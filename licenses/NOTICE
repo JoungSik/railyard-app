@@ -1,0 +1,13 @@
+Railyard
+Copyright (c) 2026 JoungSik. All rights reserved.
+
+This product bundles herdr-core (https://github.com/herdrdev/herdr-core),
+licensed under the Apache License 2.0, without modification. Its license is
+in licenses/herdr-core/LICENSE and the notices of its components are in
+licenses/herdr-core/THIRD_PARTY_LICENSES.txt.
+
+This product includes third-party libraries licensed under the MIT, Apache
+2.0, BSD, ISC, Zlib, MPL 2.0 and other permissive licenses. Their notices
+are listed in THIRD_PARTY_NOTICES.md. MPL 2.0 components are included
+without modification; their source code is available from the locations
+listed there.

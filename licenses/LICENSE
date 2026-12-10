@@ -1,0 +1,32 @@
+Railyard License
+
+Copyright (c) 2026 JoungSik. All rights reserved.
+
+1. Grant. You may download, install and use the Railyard application
+   distributed by the copyright holder, free of charge, on Mac computers
+   that you own or control.
+
+2. iOS app source. The Railyard application includes the source code of
+   the Railyard iOS app so that you can build it and install it on your own
+   devices for use with Railyard. You may build and install it for that
+   purpose only. You may not modify it for distribution, redistribute it,
+   or publish it, in source or compiled form.
+
+3. Restrictions. Except as expressly permitted above, you may not copy,
+   modify, distribute, sublicense, sell, or create derivative works of the
+   software, and you may not reverse engineer it except to the extent that
+   applicable law expressly permits.
+
+4. Third-party software. The software includes third-party components that
+   are licensed under their own terms. Those terms are listed in the NOTICE
+   file and in the "licenses" folder of the application bundle, and they
+   govern your use of those components. Nothing in this license limits the
+   rights granted to you by those terms.
+
+5. No warranty. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+   KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN
+   NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR
+   OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+   ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+   OTHER DEALINGS IN THE SOFTWARE.
