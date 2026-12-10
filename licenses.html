@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Railyard: 라이선스 고지</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<style>
+.page-head { padding: 72px 0 32px; }
+.page-head h1 { font-size: 36px; margin-bottom: 10px; }
+.page-head p { color: var(--dim); }
+.notice { border-top: 1px solid var(--line); padding: 32px 0; }
+.notice h2 { font-size: 20px; margin-bottom: 6px; }
+.notice p { color: var(--dim); font-size: 14.5px; margin-bottom: 14px; }
+.notice pre { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; font: 12.5px/1.6 var(--mono); color: var(--dim); white-space: pre-wrap; word-break: break-word; max-height: 420px; overflow: auto; }
+.files { list-style: none; display: grid; gap: 8px; margin-bottom: 64px; }
+.files a { font-family: var(--mono); font-size: 14px; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="icon.png" alt="">Railyard</a>
+    <div class="nav-links">
+      <a href="./#features">기능</a>
+      <a href="./#iphone">iPhone</a>
+      <a href="./#requirements">요구 사항</a>
+      <a href="./#install">설치</a>
+      <a href="releases.html">변경 내역</a>
+    </div>
+    <a class="button ghost" href="./#download">다운로드</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="page-head">
+    <h1>라이선스 고지</h1>
+    <p class="sentences">
+      <span>최신 릴리스에 포함된 라이선스와 서드파티 고지입니다.</span>
+      <span>같은 파일은 앱 설정 일반 탭의 "고지 폴더 열기"로도 볼 수 있습니다.</span>
+    </p>
+  </header>
+
+  <section class="notice">
+    <h2>Railyard 라이선스</h2>
+    <p>Railyard 사용 조건입니다.</p>
+    <pre data-notice="licenses/LICENSE">불러오는 중입니다.</pre>
+  </section>
+
+  <section class="notice">
+    <h2>NOTICE</h2>
+    <p>Railyard와 함께 배포하는 서드파티 소프트웨어의 요약입니다.</p>
+    <pre data-notice="licenses/NOTICE">불러오는 중입니다.</pre>
+  </section>
+
+  <section class="notice">
+    <h2>전체 고지 파일</h2>
+    <p>의존성마다 라이선스 본문을 담은 파일입니다.</p>
+    <ul class="files">
+      <li><a href="licenses/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a></li>
+      <li><a href="licenses/herdr-core/LICENSE">herdr-core/LICENSE</a></li>
+      <li><a href="licenses/herdr-core/THIRD_PARTY_LICENSES.txt">herdr-core/THIRD_PARTY_LICENSES.txt</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 JoungSik. All rights reserved.</span>
+    <span><a href="./">홈</a> · <a href="releases.html">변경 내역</a></span>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll("[data-notice]").forEach(async (element) => {
+  try {
+    const response = await fetch(element.dataset.notice);
+    if (!response.ok) throw new Error(response.status);
+    element.textContent = await response.text();
+  } catch {
+    element.textContent = "첫 릴리스 이후에 표시됩니다.";
+  }
+});
+</script>
+</body>
+</html>
