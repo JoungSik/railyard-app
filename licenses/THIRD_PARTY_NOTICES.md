@@ -5397,7 +5397,7 @@ SOFTWARE.
 
 ### MIT License
 
-사용 크레이트: block2 0.6.2, brotli-decompressor 6.3.1, cargo_toml 1.0.1, dispatch2 0.3.1, dpi 0.1.2, mac-notification-sys 0.6.15, minisign-verify 0.3.0, objc2-app-kit 0.3.2, objc2-core-foundation 0.3.2, objc2-core-services 0.3.2, objc2-encode 4.1.0, objc2-exception-helper 0.1.1, objc2-foundation 0.3.2, objc2-osa-kit 0.3.2, objc2-quartz-core 0.3.2, objc2-uniform-type-identifiers 0.3.2, objc2-web-kit 0.3.2, objc2 0.6.5, rcgen 0.14.11, tauri-plugin-dialog 2.9.0, tauri-plugin-fs 2.8.0, tauri-plugin-notification 2.8.1, tauri-plugin-updater 2.14.1, tauri-plugin 2.8.0
+사용 크레이트: block2 0.6.2, brotli-decompressor 6.3.1, cargo_toml 1.0.1, dispatch2 0.3.1, dpi 0.1.2, mac-notification-sys 0.6.15, minisign-verify 0.3.0, objc2-app-kit 0.3.2, objc2-core-foundation 0.3.2, objc2-core-services 0.3.2, objc2-encode 4.1.0, objc2-exception-helper 0.1.1, objc2-foundation 0.3.2, objc2-osa-kit 0.3.2, objc2-quartz-core 0.3.2, objc2-uniform-type-identifiers 0.3.2, objc2-web-kit 0.3.2, objc2 0.6.5, rcgen 0.14.12, tauri-plugin-dialog 2.9.0, tauri-plugin-fs 2.8.0, tauri-plugin-notification 2.8.1, tauri-plugin-updater 2.14.1, tauri-plugin 2.8.0
 
 ```
 MIT License
@@ -10156,7 +10156,7 @@ Redistribution and use in source and binary forms, with or without modification,
 This software is provided by the copyright holders and contributors “as is” and any express or implied warranties, including, but not limited to, the implied warranties of merchantability and fitness for a particular purpose are disclaimed. In no event shall the copyright owner or contributors be liable for any direct, indirect, incidental, special, exemplary, or consequential damages (including, but not limited to, procurement of substitute goods or services; loss of use, data, or profits; or business interruption) however caused and on any theory of liability, whether in contract, strict liability, or tort (including negligence or otherwise) arising in any way out of the use of this software, even if advised of the possibility of such damage.
 ```
 
-### marked 18.4.0
+### marked 18.4.1
 
 라이선스: MIT
 
