@@ -4678,7 +4678,7 @@ DEALINGS IN THE SOFTWARE.
 
 ### MIT License
 
-사용 크레이트: tauri-build 2.8.0, tauri-codegen 2.8.0, tauri-macros 2.8.0, tauri-runtime-wry 2.13.0, tauri-runtime 2.13.0, tauri-utils 2.11.0, tauri 2.13.0
+사용 크레이트: tauri-build 2.8.1, tauri-codegen 2.8.1, tauri-macros 2.8.1, tauri-runtime-wry 2.14.0, tauri-runtime 2.13.1, tauri-utils 2.11.1, tauri 2.13.1
 
 ```
 MIT License
@@ -5423,7 +5423,7 @@ USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ### MIT License
 
-사용 크레이트: tokio-util 0.7.20, tokio 1.54.1
+사용 크레이트: tokio-util 0.7.20, tokio 1.54.2
 
 ```
 MIT License
@@ -8374,7 +8374,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### @codemirror/lsp-client 6.3.1
+### @codemirror/lsp-client 6.3.2
 
 라이선스: MIT
 
@@ -8542,7 +8542,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### @codemirror/view 6.44.2
+### @codemirror/view 6.44.3
 
 라이선스: MIT
 
