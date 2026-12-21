@@ -8,14 +8,12 @@
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
 <style>
-/* 히어로 */
 .hero { padding: 88px 0 72px; text-align: center; }
 .hero h1 { font-size: 46px; line-height: 1.25; letter-spacing: -0.02em; margin-bottom: 20px; }
 .hero h1 em { font-style: normal; color: var(--accent-bright); }
 .hero .lead { color: var(--dim); font-size: 17px; margin-bottom: 32px; }
 .cta { display: flex; flex-direction: column; align-items: center; gap: 12px; }
 
-/* ===== Mac 앱 모형: src/app.css 값과 레이아웃을 따름 ===== */
 .mac { margin: 64px auto 0; max-width: 1080px; border: 1px solid var(--line-strong); border-radius: 12px; overflow: hidden; background: var(--bg); box-shadow: 0 40px 100px #000c; text-align: left; font-size: 14px; line-height: 1.45; user-select: none; }
 .mac .titlebar { height: 38px; background: var(--panel); border-bottom: 1px solid var(--line); display: flex; align-items: center; padding: 0 10px 0 14px; }
 .lights { display: flex; gap: 8px; width: 70px; }
@@ -82,7 +80,6 @@
 .file.a .n, .file.a .s { color: var(--green); }
 .right .term { font-size: 11.5px; padding: 8px 0 0 10px; }
 
-/* ===== iPhone 모형: ios/RailyardRemote/Views 를 따름 ===== */
 .phones { display: flex; justify-content: center; gap: 48px; flex-wrap: wrap; }
 .phone { width: 300px; height: 620px; border-radius: 48px; border: 10px solid #2b2b2d; background: var(--bg); position: relative; overflow: hidden; box-shadow: 0 30px 80px #000b; font: 14px/1.35 var(--sans); flex: none; }
 .phone .island { position: absolute; top: 9px; left: 50%; transform: translateX(-50%); width: 92px; height: 26px; border-radius: 14px; background: #000; z-index: 2; }
@@ -118,7 +115,6 @@
 .keybar span:last-child { margin-left: auto; }
 .phone-cap { text-align: center; margin-top: 18px; color: var(--dim); font-size: 14px; }
 
-/* ===== 기능 슬라이드 ===== */
 .slider-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
 .slider-nav { display: flex; gap: 8px; margin-bottom: 40px; }
 .slider-nav button { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--panel2); color: var(--text); font-size: 18px; cursor: pointer; }
@@ -135,7 +131,6 @@
 .dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line-strong); }
 .dots i.on { background: var(--accent); width: 20px; border-radius: 4px; }
 
-/* ===== 요구 사항, 설치 ===== */
 .req { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .req div { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
 .band.alt .req div { background: var(--bg); }
@@ -150,7 +145,6 @@
 .steps code { font-family: var(--mono); font-size: 13px; background: var(--panel3); padding: 1px 6px; border-radius: 4px; color: var(--text); }
 .note { margin-top: 20px; color: var(--faint); font-size: 13.5px; }
 
-/* 마지막 다운로드 영역 */
 .closing { text-align: center; }
 .closing .cta { margin-top: 28px; }
 
@@ -201,7 +195,6 @@
       <div class="release-meta" data-release-meta>최신 버전 확인 중</div>
     </div>
 
-    <!-- Mac 앱 모형 -->
     <div class="mac" aria-label="Railyard Mac 앱 화면">
       <div class="titlebar">
         <div class="lights"><i></i><i></i><i></i></div>
@@ -279,7 +272,6 @@
   </div>
 </header>
 
-<!-- 기능 -->
 <section class="band alt" id="features">
   <div class="wrap slider-head">
     <div>
@@ -353,7 +345,6 @@
   <div class="dots" data-dots></div>
 </section>
 
-<!-- iPhone -->
 <section class="band" id="iphone">
   <div class="wrap">
     <p class="eyebrow">iPhone</p>
@@ -363,7 +354,6 @@
       <span>iOS 앱은 Mac 앱 설정에서 본인 기기에 직접 설치합니다.</span>
     </p>
     <div class="phones">
-      <!-- Mac 홈 화면 -->
       <div>
         <div class="phone">
           <div class="island"></div>
@@ -391,7 +381,6 @@
         <p class="phone-cap">Mac 홈: 사용량과 프로젝트</p>
       </div>
 
-      <!-- 워크스페이스 화면 -->
       <div>
         <div class="phone">
           <div class="island"></div>
@@ -413,7 +402,6 @@
         <p class="phone-cap">워크스페이스: 세션 목록</p>
       </div>
 
-      <!-- 터미널 화면 -->
       <div>
         <div class="phone">
           <div class="island"></div>
@@ -436,7 +424,6 @@
   </div>
 </section>
 
-<!-- 요구 사항 -->
 <section class="band alt" id="requirements">
   <div class="wrap">
     <p class="eyebrow">Requirements</p>
@@ -456,7 +443,6 @@
   </div>
 </section>
 
-<!-- 설치 -->
 <section class="band" id="install">
   <div class="wrap">
     <p class="eyebrow">Install</p>
@@ -477,7 +463,6 @@
   </div>
 </section>
 
-<!-- 마지막 다운로드 -->
 <section class="band alt closing">
   <div class="wrap">
     <h2>지금 시작하십시오</h2>
@@ -499,7 +484,6 @@
 <script>
 const REPO = "JoungSik/railyard-app";
 
-// 최신 릴리스의 버전·날짜·크기 표시
 fetch(`https://api.github.com/repos/${REPO}/releases/latest`)
   .then((response) => response.ok ? response.json() : Promise.reject(response.status))
   .then((release) => {
@@ -516,7 +500,6 @@ fetch(`https://api.github.com/repos/${REPO}/releases/latest`)
     });
   });
 
-// 기능 슬라이드
 const slider = document.querySelector("[data-slider]");
 const slides = [...slider.children];
 const dots = document.querySelector("[data-dots]");

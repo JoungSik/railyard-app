@@ -26,7 +26,6 @@ body { background: var(--bg); color: var(--text); font: 15px/1.7 var(--sans); wo
 a { color: inherit; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
-/* 상단 내비게이션 */
 .nav { position: sticky; top: 0; z-index: 10; background: #121212e6; backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
 .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; text-decoration: none; }
@@ -35,7 +34,6 @@ a { color: inherit; }
 .nav-links a { text-decoration: none; }
 .nav-links a:hover, .nav-links a.on { color: var(--text); }
 
-/* 버튼 */
 .button { display: inline-flex; align-items: center; gap: 10px; padding: 13px 26px; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 600; font-size: 16px; text-decoration: none; border: 1px solid var(--accent); transition: background .15s; }
 .button:hover { background: #dd3d35; }
 .button svg { width: 18px; height: 18px; }
@@ -44,10 +42,8 @@ a { color: inherit; }
 .release-meta { font-size: 13px; color: var(--faint); font-family: var(--mono); }
 .release-meta .ok { color: var(--green); }
 
-/* 문장 단위 줄바꿈: 블록 안의 각 문장을 한 줄로 둠 */
 .sentences > span { display: block; }
 
-/* 영역 */
 .band { padding: 96px 0; border-top: 1px solid var(--line); }
 .band.alt { background: var(--panel); }
 .eyebrow { font: 600 12.5px/1 var(--mono); color: var(--accent-bright); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 14px; }
