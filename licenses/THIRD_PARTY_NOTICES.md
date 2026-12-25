@@ -1886,7 +1886,7 @@ DEALINGS IN THE SOFTWARE.
 
 ### MIT License
 
-사용 크레이트: mio 1.2.4
+사용 크레이트: mio 1.2.6
 
 ```
 Copyright (c) 2014 Carl Lerche and other MIO contributors
@@ -5423,7 +5423,7 @@ USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ### MIT License
 
-사용 크레이트: tokio-util 0.7.20, tokio 1.54.2
+사용 크레이트: tokio-util 0.7.20, tokio 1.55.0
 
 ```
 MIT License
@@ -9523,7 +9523,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### dompurify 3.5.1
+### dompurify 3.5.2
 
 라이선스: (MPL-2.0 OR Apache-2.0)
 
