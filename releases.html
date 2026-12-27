@@ -68,7 +68,8 @@ const PER_PAGE = 10;
 const list = document.querySelector("[data-releases]");
 const moreButton = document.querySelector("[data-more]");
 let page = 1;
-let isFirstRelease = true;
+let hasReleases = false;
+let latestTag = null;
 
 function escapeHtml(text) {
   return text.replace(/[&<>"']/g, (character) => `&#${character.charCodeAt(0)};`);
@@ -84,16 +85,35 @@ function noteItems(body) {
 function renderRelease(release) {
   const items = noteItems(release.body);
   const date = new Date(release.published_at).toLocaleDateString("ko-KR");
-  const latestMark = isFirstRelease ? '<span class="latest">최신</span>' : "";
-  isFirstRelease = false;
+  hasReleases = true;
   return `
     <article class="release" id="${escapeHtml(release.tag_name)}">
       <div class="release-side">
-        <h2>${escapeHtml(release.tag_name)}${latestMark}</h2>
+        <h2>${escapeHtml(release.tag_name)}</h2>
         <div class="date">${date}</div>
       </div>
       ${items.length ? `<ul>${items.join("")}</ul>` : '<p class="empty">기록된 변경 사항이 없습니다.</p>'}
     </article>`;
+}
+
+function markLatestRelease() {
+  const heading = latestTag ? document.getElementById(latestTag)?.querySelector("h2") : null;
+  if (heading && !heading.querySelector(".latest")) {
+    heading.insertAdjacentHTML("beforeend", '<span class="latest">최신</span>');
+  }
+}
+
+async function loadLatest() {
+  try {
+    const response = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`);
+    if (!response.ok) return;
+    const release = await response.json();
+    if (typeof release.tag_name !== "string") return;
+    latestTag = release.tag_name;
+    markLatestRelease();
+  } catch {
+    // 최신 표시는 부가 정보이므로 조회 실패해도 변경 내역 목록을 유지한다.
+  }
 }
 
 async function loadPage() {
@@ -101,14 +121,16 @@ async function loadPage() {
   try {
     const response = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=${PER_PAGE}&page=${page}`);
     if (!response.ok) throw new Error(response.status);
-    const releases = (await response.json()).filter((release) => !release.draft && !release.prerelease);
+    const entries = await response.json();
+    const releases = entries.filter((release) => !release.draft && !release.prerelease);
+    const hasNextPage = entries.length === PER_PAGE;
     if (page === 1) list.innerHTML = "";
-    if (page === 1 && releases.length === 0) {
-      list.innerHTML = '<p class="status">아직 공개된 버전이 없습니다.</p>';
-      return;
-    }
     list.insertAdjacentHTML("beforeend", releases.map(renderRelease).join(""));
-    moreButton.hidden = releases.length < PER_PAGE;
+    markLatestRelease();
+    if (!hasReleases && !hasNextPage) {
+      list.innerHTML = '<p class="status">아직 공개된 버전이 없습니다.</p>';
+    }
+    moreButton.hidden = !hasNextPage;
     page += 1;
   } catch {
     list.innerHTML = `<p class="status">변경 내역을 불러오지 못했습니다. <a href="https://github.com/${REPO}/releases">GitHub Releases</a>에서 확인하십시오.</p>`;
@@ -116,6 +138,7 @@ async function loadPage() {
 }
 
 moreButton.addEventListener("click", loadPage);
+loadLatest();
 loadPage();
 </script>
 </body>
