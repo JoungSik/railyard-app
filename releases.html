@@ -15,9 +15,13 @@
 .release-side h2 { font: 600 22px var(--mono); }
 .release-side .date { color: var(--faint); font-size: 13.5px; margin: 4px 0 14px; }
 .latest { display: inline-block; font-size: 11.5px; color: var(--green); border: 1px solid var(--green); border-radius: 4px; padding: 0 6px; margin-left: 8px; vertical-align: middle; font-family: var(--sans); }
+.notes { display: grid; gap: 14px; align-content: start; }
+.notes h3 { font-size: 16px; }
+.notes h3:not(:first-child) { margin-top: 10px; }
 .release ul { list-style: none; display: grid; gap: 8px; }
-.release li { position: relative; padding-left: 18px; color: var(--text); }
-.release li::before { content: ""; position: absolute; left: 2px; top: 11px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.release ol { padding-left: 20px; display: grid; gap: 8px; }
+.release ul li { position: relative; padding-left: 18px; }
+.release ul li::before { content: ""; position: absolute; left: 2px; top: 11px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 .release .empty { color: var(--faint); }
 .status { color: var(--faint); padding: 48px 0; }
 .more { display: block; margin: 24px auto 64px; }
@@ -48,7 +52,8 @@
     <h1>변경 내역</h1>
     <p class="sentences">
       <span>버전마다 바뀐 내용을 최신 순서로 보여 줍니다.</span>
-      <span>설치된 앱은 새 버전을 자동으로 받습니다.</span>
+      <span>Mac 앱은 새 버전을 자동으로 받습니다.</span>
+      <span>iPhone 앱은 Mac의 설정 › iOS 앱 설치에서 다시 설치합니다.</span>
     </p>
   </header>
   <div data-releases><p class="status">변경 내역을 불러오는 중입니다.</p></div>
@@ -75,15 +80,29 @@ function escapeHtml(text) {
   return text.replace(/[&<>"']/g, (character) => `&#${character.charCodeAt(0)};`);
 }
 
-function noteItems(body) {
-  return (body || "").split("\n")
-    .map((line) => line.trim())
-    .filter((line) => line.startsWith("- "))
-    .map((line) => `<li>${escapeHtml(line.slice(2))}</li>`);
+const NOTE_BLOCKS = [
+  { pattern: /^#+\s+(.+)$/, tag: "h3" },
+  { pattern: /^-\s+(.+)$/, tag: "li", list: "ul" },
+  { pattern: /^\d+\.\s+(.+)$/, tag: "li", list: "ol" },
+  { pattern: /^(.+)$/, tag: "p" },
+];
+
+function renderNotes(body) {
+  let html = "";
+  let openList = "";
+  for (const line of (body || "").split("\n").map((text) => text.trim()).filter(Boolean)) {
+    const { pattern, tag, list = "" } = NOTE_BLOCKS.find((block) => block.pattern.test(line));
+    if (list !== openList) {
+      html += `${openList && `</${openList}>`}${list && `<${list}>`}`;
+      openList = list;
+    }
+    html += `<${tag}>${escapeHtml(line.match(pattern)[1])}</${tag}>`;
+  }
+  return html + (openList && `</${openList}>`);
 }
 
 function renderRelease(release) {
-  const items = noteItems(release.body);
+  const notes = renderNotes(release.body);
   const date = new Date(release.published_at).toLocaleDateString("ko-KR");
   hasReleases = true;
   return `
@@ -92,7 +111,7 @@ function renderRelease(release) {
         <h2>${escapeHtml(release.tag_name)}</h2>
         <div class="date">${date}</div>
       </div>
-      ${items.length ? `<ul>${items.join("")}</ul>` : '<p class="empty">기록된 변경 사항이 없습니다.</p>'}
+      ${notes ? `<div class="notes">${notes}</div>` : '<p class="empty">기록된 변경 사항이 없습니다.</p>'}
     </article>`;
 }
 

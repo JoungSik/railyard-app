@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Railyard: 에이전트 코딩 IDE</title>
-<meta name="description" content="브랜치마다 독립된 워크스페이스에서 Claude Code 에이전트를 나란히 실행하는 macOS 앱">
+<meta name="description" content="브랜치마다 독립된 워크스페이스에서 Claude Code와 Codex 에이전트를 나란히 실행하는 macOS 앱">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
 <style>
@@ -23,7 +23,7 @@
 .titlebar .tools { margin-left: auto; display: flex; gap: 6px; }
 .icon-btn { background: var(--panel2); border: 1px solid var(--line-strong); border-radius: 5px; padding: 0 7px; color: var(--dim); font-size: 14px; line-height: 22px; }
 .icon-btn.on { background: var(--panel3); color: var(--text); }
-.mac .body { display: grid; grid-template-columns: 250px 1fr 270px; height: 540px; }
+.mac .body { display: grid; grid-template-columns: 250px 1fr 270px; height: 680px; }
 
 .side { background: var(--panel); border-right: 1px solid var(--line); display: flex; flex-direction: column; min-width: 0; }
 .side-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; color: var(--dim); font-size: 12.5px; text-transform: uppercase; letter-spacing: .8px; }
@@ -39,14 +39,31 @@
 .dot.dim { background: var(--dim); } .dot.faint { background: var(--faint); }
 .dot.none { visibility: hidden; }
 .badge { background: var(--red); color: #fff; font-size: 11.5px; min-width: 16px; height: 16px; border-radius: 8px; padding: 0 4px; display: inline-flex; align-items: center; justify-content: center; }
+.icon-btn svg, .tab-add svg, .attach svg { width: 14px; height: 14px; display: block; }
+.side-head .actions { display: flex; gap: 4px; }
+.side-head .icon-btn, .project .icon-btn { padding: 4px 6px; line-height: 1; }
+.mac-row { display: flex; align-items: center; gap: 6px; padding: 7px 12px; color: var(--dim); font-size: 13px; }
+.mac-row.next { margin-top: 6px; border-top: 1px solid var(--line); }
+.mac-row .caret { width: 10px; color: var(--faint); font-size: 11px; }
+.mac-row .dot { width: 6px; height: 6px; }
+.nested .project { padding: 4px 12px 4px 28px; }
+.nested .ws { margin-left: 34px; padding: 6px 8px; }
+.usage-head { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.usage-head b { flex: 1; }
+.usage-head span { color: var(--faint); font-size: 12px; }
+.usage-head i { font-style: normal; color: var(--dim); font-size: 16px; padding: 0 5px; }
+.usage-head i.off { opacity: .3; }
+.usage-state { display: flex; align-items: center; gap: 5px; color: var(--faint); font-size: 12px; }
+.usage-state .dot { width: 6px; height: 6px; }
 .usage { margin-top: auto; border-top: 1px solid var(--line); padding: 8px 12px; }
-.usage b { font-size: 13.5px; }
+.usage b { font-size: 13px; }
+.usage > b { display: block; margin-top: 4px; }
 .gauge { display: grid; grid-template-columns: 40px 1fr 36px; align-items: center; gap: 8px; font: 12.5px var(--mono); color: var(--dim); margin-top: 4px; }
 .gauge .bar { height: 4px; background: var(--panel3); border-radius: 2px; overflow: hidden; }
 .gauge .bar i { display: block; height: 100%; background: var(--green); }
 .gauge .bar i.warn { background: var(--yellow); }
 .gauge span:last-child { text-align: right; }
-.reset { font: 11.5px var(--mono); color: var(--faint); margin: 1px 0 0 48px; }
+.reset { font: 11.5px var(--mono); color: var(--dim); margin: 1px 0 0 48px; }
 .core { border-top: 1px solid var(--line); padding: 6px 12px; font: 12.5px var(--mono); color: var(--dim); display: flex; align-items: center; gap: 7px; }
 .core .dot { width: 6px; height: 6px; }
 
@@ -61,6 +78,31 @@
 .tab .plan { color: var(--green); border: 1px solid var(--green); border-radius: 4px; font-size: 11px; padding: 0 4px; line-height: 15px; }
 .tab .x { color: var(--faint); font-size: 12px; }
 .tab-add { margin: 0 6px; padding: 0 8px; background: var(--panel2); border: 1px solid var(--line-strong); border-radius: 5px; color: var(--dim); font-size: 13px; line-height: 20px; }
+.tab .state, .row .state { width: 14px; height: 14px; flex: none; }
+.state { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.c-red { color: var(--red); }
+.tabs .tool { margin-right: 6px; padding: 4px 6px; line-height: 1; }
+.chat { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.feed { flex: 1; min-height: 0; overflow: hidden; padding: 16px 18px 0; font-size: 13.5px; line-height: 1.6; }
+.bubble { background: var(--panel3); padding: 8px 13px; border-radius: 12px 12px 3px 12px; margin: 0 0 12px auto; width: fit-content; max-width: 90%; }
+.model-name { color: var(--dim); font-size: 13px; font-weight: 600; }
+.activity { display: flex; align-items: center; gap: 9px; margin: 8px 0; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--dim); font-size: 12.5px; white-space: nowrap; }
+.activity code { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; font: 12px var(--mono); }
+.answer { margin-bottom: 14px; }
+.answer code { background: var(--panel); font: 12.5px var(--mono); padding: 0 3px; }
+.request { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; padding: 12px 14px; border: 1px solid var(--accent); border-radius: 8px; }
+.option { display: flex; flex-direction: column; padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px; line-height: 1.45; }
+.option.on { border-color: var(--accent); background: var(--panel3); }
+.option small { color: var(--dim); font-size: 12.5px; }
+.ui-btn { background: var(--panel3); border: 1px solid var(--line-strong); border-radius: 6px; padding: 3px 10px; font-size: 13px; white-space: nowrap; }
+.ui-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.ui-btn.off { color: var(--dim); }
+.request .ui-btn { text-align: center; }
+.compose { margin: 10px 14px 14px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--panel2); padding: 10px; font-size: 13.5px; }
+.compose p { color: var(--faint); min-height: 40px; }
+.compose .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; white-space: nowrap; }
+.compose .full { color: var(--yellow); font-size: 12.5px; }
+.compose .push { margin-left: auto; }
 .term { flex: 1; padding: 10px 0 0 12px; font: 12.5px/1.6 var(--mono); color: var(--text); overflow: hidden; white-space: pre; }
 .c-faint { color: var(--faint); } .c-dim { color: var(--dim); } .c-acc { color: var(--accent-bright); }
 .c-green { color: var(--green); } .c-yellow { color: var(--yellow); } .c-blue { color: var(--blue); }
@@ -72,6 +114,12 @@
 .right .tabs { background: transparent; }
 .path { font: 11.5px var(--mono); color: var(--dim); padding: 5px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; direction: rtl; text-align: left; }
 .base { font: 12.5px var(--mono); padding: 6px 10px; color: var(--dim); display: flex; gap: 10px; }
+.pr-head { display: flex; align-items: center; gap: 8px; padding: 6px 10px; background: var(--panel2); border-bottom: 1px solid var(--line); font: 12.5px var(--mono); white-space: nowrap; }
+.pr-head .t { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+.pr-head .open { color: var(--green); background: var(--panel3); border-radius: 8px; padding: 0 6px; font-size: 11px; }
+.pr-head .ui-btn { padding: 0 6px; font: 12px var(--sans); }
+.checks { padding: 6px 10px 8px; font: 12.5px/1.6 var(--mono); color: var(--dim); border-bottom: 1px solid var(--line-strong); }
+.checks b { color: var(--faint); font-size: 12px; }
 .sec { background: var(--panel2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 12px; font-weight: 600; color: var(--dim); padding: 3px 10px; }
 .sec span { color: var(--faint); font-weight: 400; }
 .file { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; padding: 3px 10px; font: 12.5px var(--mono); }
@@ -102,17 +150,37 @@
 .igauge .bar i { display: block; height: 100%; background: var(--green); border-radius: 3px; }
 .igauge .bar i.warn { background: var(--yellow); }
 .igauge span:last-child { text-align: right; }
-.footer-bar { position: absolute; left: 0; right: 0; bottom: 74px; background: var(--panel); border-top: 0.5px solid #38383a; padding: 6px 16px; font: 11px var(--mono); color: var(--dim); display: flex; justify-content: space-between; }
+.footer-bar { position: absolute; left: 0; right: 0; bottom: 74px; background: var(--panel); border-top: 0.5px solid #38383a; padding: 8px 16px; font: 11px var(--mono); display: flex; justify-content: space-between; }
 .footer-bar .on { color: var(--green); }
+.footer-bar > span:last-child { color: var(--faint); }
+.phone .group.dark { background: var(--panel); }
+.chat-group { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 22px 7px; font-size: 14px; }
+.chat-group small { display: block; color: var(--faint); font-size: 11px; }
+.chat-group small.mono { font-family: var(--mono); }
+.chat-group > span { color: var(--faint); white-space: nowrap; }
+.phone .row .title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.phone .row .label { color: #8e8e93; font-size: 11.5px; white-space: nowrap; }
+.ichat { height: 338px; overflow: hidden; padding: 8px 14px 0; font-size: 13px; line-height: 1.4; }
+.ichat .bubble { background: var(--panel); border-radius: 14px; padding: 9px 11px; margin-bottom: 9px; }
+.ichat .model-name { font-size: 11px; color: #8e8e93; }
+.ichat .activity { border: 0; padding: 0; margin: 6px 0; font-size: 11px; }
+.ichat .activity code { font-size: 10.5px; }
+.irequest { background: var(--panel); border-radius: 12px; padding: 11px; margin-top: 9px; display: grid; gap: 7px; }
+.irequest .choice { display: flex; gap: 8px; background: var(--bg); border-radius: 8px; padding: 7px 9px; }
+.irequest .choice small { display: block; color: #8e8e93; font-size: 11px; }
+.irequest .submit { justify-self: start; background: var(--accent); color: #fff; border-radius: 7px; padding: 5px 11px; }
+.icompose { position: absolute; left: 10px; right: 10px; bottom: 80px; background: var(--panel); border-radius: 16px; padding: 10px 12px; font-size: 13px; }
+.icompose p { color: #8e8e93; min-height: 44px; }
+.icompose .controls { display: flex; align-items: center; gap: 9px; white-space: nowrap; }
+.icompose .full { margin-left: auto; color: var(--yellow); font-size: 11px; font-weight: 700; }
+.icompose svg { width: 15px; height: 15px; }
+.icompose .stop { width: 24px; height: 24px; border-radius: 50%; background: var(--text); display: grid; place-items: center; }
+.icompose .stop::before { content: ""; width: 8px; height: 8px; background: var(--panel); border-radius: 1px; }
 .tabbar { position: absolute; left: 0; right: 0; bottom: 0; height: 74px; background: #1c1c1ef2; border-top: 0.5px solid #38383a; display: flex; justify-content: space-around; padding-top: 8px; font-size: 10px; color: #8e8e93; }
 .tabbar div { display: flex; flex-direction: column; align-items: center; gap: 2px; position: relative; }
 .tabbar .on { color: var(--accent-bright); }
 .tabbar svg { width: 24px; height: 24px; }
 .tabbar .ibadge { position: absolute; top: -4px; right: -10px; font-size: 10px; padding: 0 5px; }
-.iterm { padding: 8px 10px; font: 10px/1.55 var(--mono); white-space: pre; overflow: hidden; height: 400px; }
-.keybar { position: absolute; left: 0; right: 0; bottom: 0; background: #2c2c2e; padding: 8px 10px 26px; display: flex; gap: 6px; }
-.keybar span { background: #48484a; border-radius: 6px; padding: 4px 9px; font-size: 12px; color: var(--text); }
-.keybar span:last-child { margin-left: auto; }
 .phone-cap { text-align: center; margin-top: 18px; color: var(--dim); font-size: 14px; }
 
 .slider-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
@@ -184,8 +252,8 @@
       <span>에이전트는 <em>나란히</em> 일합니다.</span>
     </h1>
     <p class="lead sentences">
-      <span>Railyard는 브랜치마다 git worktree를 만들고 그 안에서 Claude Code를 실행합니다.</span>
-      <span>여러 작업을 동시에 맡기고, 응답이 필요한 탭만 확인하면 됩니다.</span>
+      <span>Railyard는 브랜치마다 git worktree를 만들고 그 안에서 Claude Code와 Codex를 실행합니다.</span>
+      <span>여러 작업을 동시에 맡기고, 답변이 필요한 대화만 확인하면 됩니다.</span>
     </p>
     <div class="cta" id="download">
       <a class="button" data-download href="https://github.com/JoungSik/railyard-app/releases/latest/download/Railyard.dmg">
@@ -202,59 +270,76 @@
       </div>
       <div class="body">
         <aside class="side">
-          <div class="side-head">프로젝트 <span class="icon-btn">＋</span></div>
-          <div class="project">acme/app <span class="icon-btn">⎇</span></div>
-          <div class="ws on"><span class="dot yellow"></span><span class="t">로그인 화면 개선</span><span class="badge">1</span></div>
-          <div class="ws"><span class="dot green"></span><span class="t">결제 API 타임아웃 처리</span></div>
-          <div class="ws"><span class="dot none"></span><span class="t mono">feature/search-index</span></div>
-          <div class="ws"><span class="dot purple"></span><span class="t">알림 설정 화면 추가</span></div>
-          <div class="project">acme/docs <span class="icon-btn">⎇</span></div>
-          <div class="ws"><span class="dot dim"></span><span class="t">시작 가이드 정리</span></div>
+          <div class="side-head">프로젝트 <span class="actions"><span class="icon-btn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="2.5" width="13" height="8.5" rx="1"/><path d="M5.5 13.5h5M8 11v2.5M8 4.75v4M6 6.75h4"/></svg></span><span class="icon-btn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 4v8.5a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1H7.5L6 3H2.5a1 1 0 0 0-1 1z"/><path d="M8 7.25v4M6 9.25h4"/></svg></span></span></div>
+          <div class="mac-row"><span class="caret">▾</span><span class="dot green"></span>이 Mac</div>
+          <div class="nested">
+            <div class="project">acme/app <span class="icon-btn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="4.5" cy="3.5" r="1.5"/><circle cx="4.5" cy="12.5" r="1.5"/><circle cx="11.5" cy="4.5" r="1.5"/><path d="M4.5 5v6M11.5 6c0 3-7 2.5-7 5"/></svg></span></div>
+            <div class="ws on"><span class="dot red"></span><span class="t">로그인 화면 개선</span><span class="badge">1</span></div>
+            <div class="ws"><span class="dot yellow"></span><span class="t">결제 API 타임아웃 처리</span></div>
+            <div class="ws"><span class="dot faint"></span><span class="t mono">feature/search-index</span></div>
+            <div class="ws"><span class="dot purple"></span><span class="t">알림 설정 화면 추가</span></div>
+          </div>
+          <div class="mac-row next"><span class="caret">▾</span><span class="dot green"></span>Mac mini</div>
+          <div class="nested">
+            <div class="project">acme/docs <span class="icon-btn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="4.5" cy="3.5" r="1.5"/><circle cx="4.5" cy="12.5" r="1.5"/><circle cx="11.5" cy="4.5" r="1.5"/><path d="M4.5 5v6M11.5 6c0 3-7 2.5-7 5"/></svg></span></div>
+            <div class="ws"><span class="dot green"></span><span class="t">시작 가이드 정리</span></div>
+          </div>
           <div class="usage">
+            <div class="usage-head"><i class="off">‹</i><b>이 Mac</b><span>1 / 2</span><i>›</i></div>
+            <div class="usage-state"><span class="dot green"></span>연결됨</div>
             <b>Claude</b>
             <div class="gauge"><span>5시간</span><span class="bar"><i style="width:37%"></i></span><span>37%</span></div>
-            <div class="reset">2시간 14분 뒤 리셋</div>
+            <div class="reset">18:30 리셋</div>
             <div class="gauge"><span>주간</span><span class="bar"><i class="warn" style="width:72%"></i></span><span>72%</span></div>
-            <div class="reset">3일 뒤 리셋</div>
+            <b>Codex</b>
+            <div class="gauge"><span>주간</span><span class="bar"><i style="width:24%"></i></span><span>24%</span></div>
           </div>
-          <div class="core"><span class="dot green"></span>core 0.1.20 · 터미널 5</div>
+          <div class="core"><span class="dot green"></span>Railyard 0.10.1</div>
         </aside>
 
         <main class="center">
           <div class="center-head"><b>feature/login-ui</b><span>← main</span></div>
           <div class="tabs">
-            <div class="tab on"><span class="dot red"></span>Claude<span class="x">×</span></div>
-            <div class="tab"><span class="dot yellow"></span>폼 검증 테스트<span class="plan">계획</span></div>
+            <div class="tab on"><svg class="state c-red" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 4.5v4M8 11.5h0"/></svg>로그인 오류 표시<span class="x">×</span></div>
+            <div class="tab"><svg class="state c-green" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="m5 8 2 2 4-4"/></svg>폼 검증 테스트</div>
             <div class="tab">LoginForm.svelte</div>
             <span class="tab-add">＋</span>
+            <span class="icon-btn tool"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2.5V6h3.5M2.2 6A6 6 0 1 1 2.4 10M8 4.8v3.5l2.4 1.4"/></svg></span>
+            <span class="icon-btn tool"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/><path d="m4.5 6 2 2-2 2M8.5 10h3"/></svg></span>
           </div>
-<div class="term"><span class="c-acc">●</span> 로그인 폼의 오류 메시지를 필드 아래로 옮기겠습니다.
-
-<span class="c-green">●</span> <span class="c-dim">Read</span>(src/lib/auth/LoginForm.svelte)
-  <span class="c-faint">⎿  Read 142 lines</span>
-
-<span class="c-green">●</span> <span class="c-dim">Update</span>(src/lib/auth/LoginForm.svelte)
-  <span class="c-faint">⎿  Updated with</span> <span class="c-green">12 additions</span> <span class="c-faint">and</span> <span class="c-acc">4 removals</span>
-
-<span class="c-green">●</span> <span class="c-dim">Bash</span>(npm test -- auth)
-  <span class="c-faint">⎿</span>  <span class="c-green">✓ 18 passed</span>
-
-<span class="c-acc">●</span> 테스트가 통과했습니다. 커밋을 만들까요?
-
- <span class="c-faint">╭──────────────────────────────────────────╮</span>
- <span class="c-faint">│</span> &gt; <span class="cursor"></span>
- <span class="c-faint">╰──────────────────────────────────────────╯</span></div>
+          <div class="chat">
+            <div class="feed">
+              <div class="bubble">로그인 폼의 오류 메시지를 필드 아래로 옮겨 줘</div>
+              <div class="model-name">Claude Code</div>
+              <div class="activity"><span>›</span><span>실행 작업 4개</span><span>✓ 명령 실행</span><code>npm test -- auth</code><span>완료</span></div>
+              <div class="answer"><code>LoginForm.svelte</code>에서 오류 메시지를 각 필드 아래로 옮겼습니다. 테스트 18개가 통과했습니다.</div>
+              <div class="request">
+                <b>사용자 응답 필요</b>
+                <span>오류 메시지를 언제 표시할지 선택해 주세요.</span>
+                <div class="option on">입력란을 벗어날 때<small>필드마다 바로 확인합니다.</small></div>
+                <div class="option">로그인 버튼을 누를 때<small>모든 필드를 한 번에 확인합니다.</small></div>
+                <span class="ui-btn primary">답변 전송</span>
+              </div>
+            </div>
+            <div class="compose">
+              <p>메시지 입력 · ⌘ + Enter로 대기 목록에 추가</p>
+              <div class="controls"><span class="ui-btn">Claude Code</span><span class="icon-btn attach"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13.8 7.4 8 13.2a4 4 0 0 1-5.7-5.7l5.5-5.4a2.7 2.7 0 0 1 3.8 3.8L6.1 11.4a1.4 1.4 0 0 1-2-2l5-5"/></svg></span><span class="icon-btn"><span class="full">전체 권한</span> ⋯</span><span class="ui-btn push">중단</span><span class="ui-btn off">대기 목록에 추가</span></div>
+            </div>
+          </div>
         </main>
 
         <aside class="right">
           <section>
             <div class="tabs"><div class="tab">파일</div><div class="tab on">변경사항</div></div>
-            <div class="path">~/railyard/acme/app/lisbon</div>
+            <div class="path"><bdi>~/railyard/acme/app/lisbon</bdi></div>
+            <div class="pr-head"><span class="c-blue">#42</span><span class="t">로그인 화면 개선</span><span class="open">열림</span><span class="ui-btn">리뷰하기</span></div>
+            <div class="checks"><b>체크 2/2</b><br><span class="c-green">✓</span> lint<br><span class="c-green">✓</span> test</div>
             <div class="base"><span>origin/main</span><span class="c-green">↑2</span><span class="c-yellow">↓0</span></div>
             <div class="sec">커밋 안 된 변경 <span>3</span></div>
             <div class="file m"><span class="n">LoginForm.svelte</span><span class="dir">src/lib/auth</span><span class="s">M</span></div>
             <div class="file m"><span class="n">auth.ts</span><span class="dir">src/lib/auth</span><span class="s">M</span></div>
             <div class="file a"><span class="n">login.test.ts</span><span class="dir">src/lib/auth</span><span class="s">A</span></div>
+            <div class="sec">▸ 브랜치 전체 <span>5</span></div>
             <div class="sec">커밋 <span>2</span></div>
             <div class="file"><span class="c-blue">a1b2c3d</span><span class="c-dim">폼 검증 추가</span><span class="c-faint">3시간 전</span></div>
           </section>
@@ -298,24 +383,33 @@
     </article>
     <article class="slide">
       <span class="num">02</span>
-      <h3>에이전트 탭과 상태 표시</h3>
+      <h3>한 대화에서 Claude Code와 Codex 전환</h3>
       <p class="sentences">
-        <span>한 워크스페이스에서 Claude Code 탭을 여러 개 엽니다.</span>
-        <span>작업 중, 응답 대기, 완료 상태가 점 색으로 보입니다.</span>
+        <span>대화 중에 모델을 바꿔도 이전 문답이 이어집니다.</span>
+        <span>파일과 이미지를 첨부하고, 작업 중에 보낸 메시지는 대기 목록에 둡니다.</span>
       </p>
-      <div class="visual"><span class="c-yellow">●</span> 작업 중&nbsp;&nbsp;&nbsp;<span class="c-acc">●</span> 응답 대기&nbsp;&nbsp;&nbsp;<span class="c-green">●</span> 완료</div>
+      <div class="visual"><span class="c-dim">Claude Code</span>&nbsp;&nbsp;&nbsp;로그인 화면 개선<br><span class="c-faint">↓ 모델 전환</span><br><span class="c-dim">Codex</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;같은 대화에서 이어서 검토</div>
     </article>
     <article class="slide">
       <span class="num">03</span>
-      <h3>PR 상태와 변경 사항</h3>
+      <h3>탭과 상태 표시</h3>
       <p class="sentences">
-        <span>사이드바에서 워크스페이스마다 PR 상태를 확인합니다.</span>
-        <span>오른쪽 패널에서 커밋 전 변경과 브랜치 전체 diff를 봅니다.</span>
+        <span>한 워크스페이스에서 대화와 Claude Code·Codex·셸 터미널을 함께 엽니다.</span>
+        <span>진행 중, 답변 필요, 완료 상태를 색으로 구분합니다.</span>
       </p>
-      <div class="visual"><span class="c-green">●</span> 열림&nbsp;&nbsp;<span class="c-yellow">●</span> 체크 중&nbsp;&nbsp;<span class="c-acc">●</span> 체크 실패&nbsp;&nbsp;<span style="color:var(--purple)">●</span> 머지됨</div>
+      <div class="visual"><span class="c-yellow">●</span> 진행 중&nbsp;&nbsp;&nbsp;<span class="c-red">●</span> 답변 필요&nbsp;&nbsp;&nbsp;<span class="c-green">●</span> 완료</div>
     </article>
     <article class="slide">
       <span class="num">04</span>
+      <h3>PR 상태와 변경 사항</h3>
+      <p class="sentences">
+        <span>오른쪽 패널에서 PR 체크 결과와 커밋 전 변경, 브랜치 전체 diff를 봅니다.</span>
+        <span>실패한 체크의 로그를 에이전트에 전달합니다.</span>
+      </p>
+      <div class="visual"><span class="c-blue">#42</span> 로그인 화면 개선&nbsp;&nbsp;<span class="c-green">열림</span><br><span class="c-green">✓</span> lint<br><span class="c-red">✗</span> test&nbsp;&nbsp;<span class="c-blue">로그</span>&nbsp;&nbsp;에이전트에 전달</div>
+    </article>
+    <article class="slide">
+      <span class="num">05</span>
       <h3>Setup·Run 스크립트</h3>
       <p class="sentences">
         <span>워크스페이스를 만들 때 setup 스크립트가 의존성을 설치합니다.</span>
@@ -324,19 +418,28 @@
       <div class="visual"># .railyard/settings.toml<br>[scripts]<br>setup = "npm ci"<br>run = "npm run dev"</div>
     </article>
     <article class="slide">
-      <span class="num">05</span>
-      <h3>사용량 확인</h3>
+      <span class="num">06</span>
+      <h3>다른 Mac에 접속</h3>
       <p class="sentences">
-        <span>Claude 계정의 5시간·주간 사용량을 1분마다 갱신합니다.</span>
-        <span>한도에 가까워지면 게이지 색이 바뀝니다.</span>
+        <span>사이드바에 다른 Mac을 추가하면 그 Mac의 워크스페이스가 함께 보입니다.</span>
+        <span>대화와 터미널을 열고 파일을 수정할 수 있습니다.</span>
       </p>
-      <div class="visual">5시간&nbsp;&nbsp;<span class="c-green">━━━━━━</span><span class="c-faint">━━━━━━━━━━</span>&nbsp;37%<br>주간&nbsp;&nbsp;&nbsp;<span class="c-yellow">━━━━━━━━━━━</span><span class="c-faint">━━━━━</span>&nbsp;72%</div>
+      <div class="visual">▾ <span class="c-green">●</span> 이 Mac<br>&nbsp;&nbsp;&nbsp;&nbsp;acme/app<br>▾ <span class="c-green">●</span> Mac mini<br>&nbsp;&nbsp;&nbsp;&nbsp;acme/docs</div>
     </article>
     <article class="slide">
-      <span class="num">06</span>
+      <span class="num">07</span>
+      <h3>사용량 확인</h3>
+      <p class="sentences">
+        <span>Claude와 Codex 계정의 사용량을 확인합니다.</span>
+        <span>여러 Mac을 연결하면 Mac별 카드를 좌우로 넘겨 봅니다.</span>
+      </p>
+      <div class="visual">Claude 주간&nbsp;&nbsp;<span class="c-yellow">━━━━━━━━━━━</span><span class="c-faint">━━━━━</span>&nbsp;72%<br>Codex 주간&nbsp;&nbsp;&nbsp;<span class="c-green">━━━━</span><span class="c-faint">━━━━━━━━━━━━</span>&nbsp;24%</div>
+    </article>
+    <article class="slide">
+      <span class="num">08</span>
       <h3>iPhone 원격 접속</h3>
       <p class="sentences">
-        <span>QR 코드로 iPhone을 페어링하면 Mac의 세션을 그대로 이어서 봅니다.</span>
+        <span>QR 코드로 iPhone을 페어링하면 Mac의 대화와 터미널을 이어서 사용합니다.</span>
         <span>연결은 TLS로 암호화되고 기기 키로 인증합니다.</span>
       </p>
       <div class="visual">설정 › 원격 접속 › 기기 추가</div>
@@ -350,7 +453,7 @@
     <p class="eyebrow">iPhone</p>
     <h2>자리를 비워도 이어서 확인합니다</h2>
     <p class="lead sentences">
-      <span>응답을 기다리는 세션이 생기면 iPhone에서 바로 답할 수 있습니다.</span>
+      <span>에이전트가 질문하면 iPhone에서 바로 답하고 대화를 이어 갑니다.</span>
       <span>iOS 앱은 Mac 앱 설정에서 본인 기기에 직접 설치합니다.</span>
     </p>
     <div class="phones">
@@ -358,23 +461,26 @@
         <div class="phone">
           <div class="island"></div>
           <div class="statusbar"><span>9:41</span><span>●●● ▮</span></div>
-          <div class="navbar"><span>‹ Mac</span><span></span></div>
+          <div class="navbar"><span>‹ Mac</span><span>☰</span></div>
           <div class="large-title">MacBook Pro</div>
           <div class="group-title">사용량</div>
-          <div class="group"><div class="row"><div class="main">
-            <b>Claude</b>
-            <div class="igauge"><span>5시간</span><span class="bar"><i style="width:37%"></i></span><span>37%</span></div>
-            <div class="igauge"><span>주간</span><span class="bar"><i class="warn" style="width:72%"></i></span><span>72%</span></div>
-          </div></div></div>
+          <div class="group">
+            <div class="row"><div class="main"><b>Claude</b>
+              <div class="igauge"><span>5시간</span><span class="bar"><i style="width:37%"></i></span><span>37%</span></div>
+              <div class="igauge"><span>주간</span><span class="bar"><i class="warn" style="width:72%"></i></span><span>72%</span></div>
+            </div></div>
+            <div class="row"><div class="main"><b>Codex</b>
+              <div class="igauge"><span>주간</span><span class="bar"><i style="width:24%"></i></span><span>24%</span></div>
+            </div></div>
+          </div>
           <div class="group-title">프로젝트</div>
           <div class="group">
             <div class="row"><div class="main"><b>acme/app</b><div class="sub">워크스페이스 4개</div></div><span class="ibadge">1</span><span class="chev">›</span></div>
-            <div class="row"><div class="main"><b>acme/docs</b><div class="sub">워크스페이스 1개</div></div><span class="chev">›</span></div>
           </div>
-          <div class="footer-bar"><span><span class="on">●</span> 연결됨 · 터미널 5</span><span>192.168.0.12</span></div>
+          <div class="footer-bar"><span><span class="on">●</span> 연결됨 · 터미널 2</span><span>192.168.0.12</span></div>
           <div class="tabbar">
-            <div class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/></svg>Mac</div>
-            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/></svg>세션<span class="ibadge">1</span></div>
+            <div class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/></svg>Mac<span class="ibadge">1</span></div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h11v8H9l-3 3v-3H4z"/><path d="M18 9h2v8h-2v3l-3-3h-4v-2"/></svg>대화<span class="ibadge">1</span></div>
             <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/></svg>사용량</div>
           </div>
         </div>
@@ -385,40 +491,57 @@
         <div class="phone">
           <div class="island"></div>
           <div class="statusbar"><span>9:41</span><span>●●● ▮</span></div>
-          <div class="navbar"><span>‹ acme/app</span><span class="inline">lisbon</span><span>•••</span></div>
-          <div class="group-title mono"><span style="color:var(--text)">feature/login-ui</span> <span style="color:var(--faint)">← main</span></div>
-          <div class="group">
-            <div class="row"><span class="dot red"></span><div class="main">Claude<div class="sub mono">claude · 120×36</div></div><span class="ibadge">1</span></div>
-            <div class="row"><span class="dot yellow"></span><div class="main">폼 검증 테스트<div class="sub mono">claude · 120×36</div></div></div>
-            <div class="row"><span class="dot green"></span><div class="main">Run<div class="sub mono">shell · 100×24</div></div></div>
-            <div class="row" style="color:var(--accent-bright)">＋ 새 세션</div>
+          <div class="navbar"></div>
+          <div class="large-title">대화</div>
+          <div class="chat-group"><div><small>MacBook Pro › acme/app</small>#42 로그인 화면 개선<small class="mono">lisbon · feature/login-ui</small></div><span>›&nbsp;&nbsp;↻</span></div>
+          <div class="group dark">
+            <div class="row"><span>✎</span><b class="title">새 대화 열기</b></div>
+            <div class="row"><svg class="state c-red" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 4.5v4M8 11.5h0"/></svg><span class="title">로그인 오류 표시</span><span class="label">답변 필요</span><span class="chev">›</span></div>
+            <div class="row"><svg class="state c-green" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="m5 8 2 2 4-4"/></svg><span class="title">폼 검증 테스트</span><span class="label">완료</span><span class="chev">›</span></div>
+          </div>
+          <div class="chat-group"><div><small>MacBook Pro › acme/app</small>#43 결제 API 타임아웃 처리<small class="mono">oslo · fix/payment-timeout</small></div><span>›&nbsp;&nbsp;↻</span></div>
+          <div class="group dark">
+            <div class="row"><span>✎</span><b class="title">새 대화 열기</b></div>
+            <div class="row"><svg class="state c-yellow" viewBox="0 0 16 16"><path d="M8 2a6 6 0 1 1-6 6"/></svg><span class="title">재시도 간격 조정</span><span class="label">진행 중</span><span class="chev">›</span></div>
           </div>
           <div class="tabbar">
-            <div class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/></svg>Mac</div>
-            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/></svg>세션<span class="ibadge">1</span></div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/></svg>Mac<span class="ibadge">1</span></div>
+            <div class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h11v8H9l-3 3v-3H4z"/><path d="M18 9h2v8h-2v3l-3-3h-4v-2"/></svg>대화<span class="ibadge">1</span></div>
             <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/></svg>사용량</div>
           </div>
         </div>
-        <p class="phone-cap">워크스페이스: 세션 목록</p>
+        <p class="phone-cap">대화 목록: 워크스페이스별 진행 상태</p>
       </div>
 
       <div>
         <div class="phone">
           <div class="island"></div>
           <div class="statusbar"><span>9:41</span><span>●●● ▮</span></div>
-          <div class="navbar"><span>‹ lisbon</span><span class="inline">Claude</span><span>⤢</span></div>
-<div class="iterm"><span class="c-green">●</span> <span class="c-dim">Bash</span>(npm test -- auth)
-  <span class="c-faint">⎿</span>  <span class="c-green">✓ 18 passed</span>
-
-<span class="c-acc">●</span> 테스트가 통과했습니다.
-  커밋을 만들까요?
-
-<span class="c-faint">╭────────────────────────────╮</span>
-<span class="c-faint">│</span> &gt; 응, 커밋해 줘<span class="cursor"></span>
-<span class="c-faint">╰────────────────────────────╯</span></div>
-          <div class="keybar"><span>esc</span><span>tab</span><span>↑</span><span>↓</span><span>⏎</span><span>⌄</span></div>
+          <div class="navbar"><span>‹ 대화</span><span class="inline">로그인 오류 표시</span><span style="color:var(--text)">⋯</span></div>
+          <div class="ichat">
+            <div class="bubble">로그인 폼의 오류 메시지를 필드 아래로 옮겨 줘</div>
+            <div class="model-name">Claude Code</div>
+            <div class="activity"><span>실행 작업 4개</span><code>npm test -- auth</code><span>완료</span></div>
+            <div>오류 메시지를 각 필드 아래로 옮겼습니다.</div>
+            <div class="irequest">
+              <b>사용자 응답 필요</b>
+              <span>오류 메시지를 언제 표시할지 선택해 주세요.</span>
+              <div class="choice"><span>●</span><span>입력란을 벗어날 때</span></div>
+              <div class="choice"><span>○</span><span>로그인 버튼을 누를 때</span></div>
+              <span class="submit">답변 전송</span>
+            </div>
+          </div>
+          <div class="icompose">
+            <p>메시지 입력</p>
+            <div class="controls"><b>Claude Code ⌄</b><span class="full">전체 권한</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13.8 7.4 8 13.2a4 4 0 0 1-5.7-5.7l5.5-5.4a2.7 2.7 0 0 1 3.8 3.8L6.1 11.4a1.4 1.4 0 0 1-2-2l5-5"/></svg><span class="stop"></span></div>
+          </div>
+          <div class="tabbar">
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/></svg>Mac<span class="ibadge">1</span></div>
+            <div class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h11v8H9l-3 3v-3H4z"/><path d="M18 9h2v8h-2v3l-3-3h-4v-2"/></svg>대화<span class="ibadge">1</span></div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/></svg>사용량</div>
+          </div>
         </div>
-        <p class="phone-cap">터미널: 응답 대기 세션에 답하기</p>
+        <p class="phone-cap">대화: 에이전트 질문에 답하기</p>
       </div>
     </div>
   </div>
@@ -435,9 +558,10 @@
       <div><b>macOS 13 이상</b><span>Ventura 이후 버전에서 동작합니다.</span></div>
       <div><b>Apple Silicon</b><span>M1 이후 칩을 지원합니다. Intel Mac은 지원하지 않습니다.</span></div>
       <div><b>git</b><span>워크스페이스를 git worktree로 만듭니다.</span></div>
-      <div><b>Claude Code CLI</b><span>Railyard는 설치된 CLI를 호출만 합니다.</span></div>
+      <div><b>Claude Code 또는 Codex CLI</b><span>에이전트를 실행할 때 필요합니다. Railyard는 설치된 CLI를 호출합니다.</span></div>
     </div>
     <p class="note sentences">
+      <span>PR 상태와 체크 결과를 보려면 GitHub CLI가 필요합니다.</span>
       <span>iPhone 앱을 설치하려면 Xcode와 Apple 개발자 계정이 추가로 필요합니다.</span>
     </p>
   </div>
@@ -453,12 +577,13 @@
     <ol class="steps">
       <li><div><b>dmg 내려받기</b><span>위의 다운로드 버튼으로 <code>Railyard.dmg</code>를 받습니다.</span></div></li>
       <li><div><b>응용 프로그램 폴더로 옮기기</b><span>dmg를 열고 Railyard를 응용 프로그램 폴더로 끌어 놓습니다.</span></div></li>
-      <li><div><b>앱 실행</b><span>Apple 공증을 받은 앱이므로 경고 없이 열립니다.</span></div></li>
-      <li><div><b>프로젝트 등록</b><span>사이드바의 ＋ 버튼으로 git 저장소를 프로젝트로 추가합니다.</span></div></li>
-      <li><div><b>워크스페이스 만들기</b><span>프로젝트 행의 ⎇ 버튼으로 브랜치를 만들고 에이전트 탭을 엽니다.</span></div></li>
+      <li><div><b>앱 실행</b><span>처음 실행할 때 확인 창이 나오면 열기를 누릅니다. Apple 공증을 받은 앱입니다.</span></div></li>
+      <li><div><b>프로젝트 등록</b><span>사이드바의 폴더 버튼으로 git 저장소를 프로젝트로 추가합니다.</span></div></li>
+      <li><div><b>워크스페이스 만들기</b><span>프로젝트 행의 브랜치 버튼으로 브랜치를 만들고 새 대화를 엽니다.</span></div></li>
     </ol>
     <p class="note sentences">
-      <span>새 버전이 나오면 앱이 자동으로 업데이트합니다.</span>
+      <span>Mac 앱은 새 버전을 자동으로 설치하고, 진행 중인 작업이 없을 때 재시작합니다.</span>
+      <span>iPhone 앱은 Mac의 설정 › iOS 앱 설치에서 다시 설치해 업데이트합니다.</span>
     </p>
   </div>
 </section>
